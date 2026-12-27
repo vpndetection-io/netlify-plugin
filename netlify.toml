@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
+
+# What the Deploy to Netlify button asks for. README.md, Settings, lists the optional ones.
+[template.environment]
+  VPNDETECTION_API_KEY = "Your VPNDetection API key, from app.vpndetection.io: free, with no card"

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPNDetection on Netlify</title>
+<meta name="description" content="Asks what each visitor is behind at the edge: a VPN, Tor, a proxy, a privacy relay, a server, or nothing.">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Netlify + VPNDetection</p>
+<h1>What is this visitor behind?</h1>
+<p class="lede">An edge function asked before this page was sent. It refuses whoever <code>BLOCK</code> names, and your functions read the answer for everybody else.</p>
+</header>
+<section class="card" id="visitor" aria-live="polite"><p class="note">Looking you up…</p></section>
+<section class="card">
+<h2>Decide in a function</h2>
+<pre tabindex="0"><code>const visitor = readVisitor(request.headers);
+
+visitor?.result?.is_vpn
+visitor?.result?.is_relay
+visitor?.signals</code></pre>
+<p class="links"><a href="https://docs.vpndetection.io/integrations/netlify">Every setting</a><a href="https://app.vpndetection.io">Your API key</a></p>
+</section>
+</main>
+<script type="module" src="/visitor.js"></script>
+</body>
+</html>

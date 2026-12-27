@@ -1,0 +1,35 @@
+{
+    "name": "vpndetection-netlify",
+    "private": true,
+    "version": "1.0.0",
+    "description": "A Netlify Edge Function that asks the VPNDetection API what each visitor is behind, and refuses or marks VPNs, Tor and proxies before your site answers.",
+    "type": "module",
+    "license": "MIT",
+    "homepage": "https://vpndetection.io",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vpndetection-io/netlify-plugin.git"
+    },
+    "scripts": {
+        "dev": "npx netlify-cli dev",
+        "lint": "eslint",
+        "typecheck": "tsc --noEmit",
+        "test": "node --test test/*.test.ts",
+        "e2e": "node scripts/e2e.mjs"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "vpndetection": "^6.4.2",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@mslmio/eslint-config": "^2.8.0",
+        "@netlify/edge-functions": "^5.0.0",
+        "@netlify/functions": "^7.0.0",
+        "@types/node": "^26.6.12",
+        "eslint": "^10.17.0",
+        "typescript": "^6.0.3"
+    }
+}
