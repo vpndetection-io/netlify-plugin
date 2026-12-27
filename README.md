@@ -3,7 +3,7 @@
 [![release](https://img.shields.io/github/v/release/vpndetection-io/netlify-plugin)](CHANGELOG.md)
 [![license](https://img.shields.io/github/license/vpndetection-io/netlify-plugin)](LICENSE)
 
-An Edge Function for any site on Netlify that asks the [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=netlify-plugin) API what a visitor is behind before the site answers. It refuses VPNs and Tor, or lets them in with a note your functions can read. It doesn't matter what builds the site, since the check runs in front of it.
+An Edge Function for any site on Netlify that asks the [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=netlify-plugin) API what a visitor is behind before the site answers. It refuses VPNs and Tor, or lets them in with a note your functions can read. The site can be plain files or come out of any framework that builds them.
 
 ## Getting Started
 
@@ -25,9 +25,14 @@ Copy `netlify/edge-functions/vpndetection.ts` and the `lib` folder into your sit
 
 ```bash
 npm install vpndetection zod
+npm install --save-dev @netlify/edge-functions @netlify/functions
 ```
 
-Add `VPNDETECTION_API_KEY` under **Project configuration** > **Environment variables**, with **Functions** among its scopes, and push. Nothing goes into `netlify.toml`, because the function names its own paths: all of them, except the folders where Next.js, Astro, Nuxt and SvelteKit keep their built files.
+If your build type-checks the whole repository, set `allowImportingTsExtensions` to `true` in `tsconfig.json`, or leave `netlify` and `lib` out of it.
+
+Add `VPNDETECTION_API_KEY` under **Project configuration** > **Environment variables**, with **Functions** among its scopes, and push. Nothing goes into `netlify.toml`, because the function names its own paths, which are all of them.
+
+**Check what your framework does at the edge.** Netlify runs the edge functions that a framework generates before yours. Where one of them answers the request itself, as Next.js middleware can with a redirect, or SvelteKit and Astro when they render at the edge, this check never gets its turn. Have those pages rendered in ordinary functions, or call the check from the framework's own middleware.
 
 ## A raffle, one ticket each
 
@@ -65,7 +70,7 @@ The note travels in a request header, `x-vpndetection`, to your functions and to
 
 That is shortened. `result` is the whole [API answer](https://docs.vpndetection.io/api?utm_source=readme&utm_medium=referral&utm_campaign=netlify-plugin), and a field that's missing from it is one [your key doesn't answer](https://docs.vpndetection.io/get-started/plans-and-fields?utm_source=readme&utm_medium=referral&utm_campaign=netlify-plugin#a-missing-field-is-not-false). `error` takes its place when no answer came.
 
-The edge function throws away any `x-vpndetection` header a visitor sends. There is one gap. If Netlify can't run the edge function at all, it serves the site without it, and then a forged header arrives as it was sent. So ask for more because of the header, and never let somebody in because of it.
+The edge function throws away any `x-vpndetection` header a visitor sends. There are two gaps: a page that your framework answered at the edge first, and a day when Netlify can't run the edge function and serves the site without it. A forged header then arrives as it was sent. So ask for more because of the header, and never let somebody in because of it.
 
 ## Refuse more, or fewer
 
@@ -105,13 +110,13 @@ Set these where you put the key, with the same **Functions** scope, and deploy a
 | `TIMEOUT_MS` | `2500` | the longest a lookup may hold up a request |
 | `CACHE_TTL` | `3600` | how many seconds an answer is kept |
 
-`ALLOW_PATHS` looks at the path as it was sent. `/webhooks/..%2Fadmin` is checked although it starts with an allowed prefix, and `/webhooks/group%2Fproject` isn't.
+A path has to stay inside the prefix that `ALLOW_PATHS` names. `/webhooks/..%2Fadmin` is checked although it starts with an allowed prefix, and `/webhooks/group%2Fproject` isn't.
 
 ## Costs and failures
 
 An address costs one lookup an hour in each Netlify region that serves it, because the copies of the function there share a cache. A new deploy empties it. Pictures and stylesheets are checked like pages, and usually cost nothing more, since the page before them already paid.
 
-No answer means the visitor gets in, and the header's `error` says what went wrong: `network`, `quota_exceeded` or `unauthorized`. Set `FAIL_CLOSED` to turn that around. While the API is down the function asks only once every half a minute, so your pages stay fast. If a setting is misspelled, nobody is checked until you fix it, and the edge function's log says which one.
+No answer means the visitor gets in, and the header's `error` says what went wrong: `network`, `quota_exceeded` or `unauthorized`. Set `FAIL_CLOSED` to turn that around. While the API is down, or your quota is used up, the function asks only once every half a minute, so your pages stay fast. If a setting's value makes no sense, nobody is checked until you fix it, and the edge function's log says which one.
 
 ## What it sends
 
