@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.2 - 2026-12-28
+
+### Fixes
+
+- Check a path under an `ALLOW_PATHS` prefix that spells a dot or a slash with a look-alike, such as `/webhooks/%e2%80%a5/admin` or one with full-width dots: it was let through with no lookup, though some servers read `/admin` in it ([`dbe6b16`](https://github.com/vpndetection-io/netlify-plugin/commit/dbe6b1668f64d21055e205deb535d0042c340b0d)), ([`10ae52f`](https://github.com/vpndetection-io/netlify-plugin/commit/10ae52f7de962bcd84b846e27f4decfe889a1ea5))
+
 ## 1.0.1 - 2026-12-28
 
 ### Fixes
