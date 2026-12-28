@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.1 - 2026-12-28
+
+### Fixes
+
+- Check a path under an `ALLOW_PATHS` prefix that spells a dot or a slash in a way some older servers still read, such as `/webhooks/%c0%ae%c0%ae/admin` or `/webhooks/%u002e%u002e/admin`: it was let through with no lookup ([`3581841`](https://github.com/vpndetection-io/netlify-plugin/commit/3581841e3e285aa6d266a0f7694a3c87eec97fc2)) ([`422c53f`](https://github.com/vpndetection-io/netlify-plugin/commit/422c53f1790c2f85ba766906981718a5150abdff))
+- Say in the log when a lookup is answered as a bad request, as with a wrong `VPNDETECTION_BASE_URL`. Nobody was checked and nothing said so ([`3581841`](https://github.com/vpndetection-io/netlify-plugin/commit/3581841e3e285aa6d266a0f7694a3c87eec97fc2)) ([`971a4bb`](https://github.com/vpndetection-io/netlify-plugin/commit/971a4bb888f1621742b42fb7b531d7698788b0f6))
+- Take SDK 6.5.0 ([`4e915ad`](https://github.com/vpndetection-io/netlify-plugin/commit/4e915ad5602c98775b49152a968b5746af1fb8f6))
+
 ## 1.0.0 - 2026-12-28
 
 ### Features
