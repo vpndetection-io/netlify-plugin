@@ -105,7 +105,7 @@ Set these where you put the key, with the same **Functions** scope, and deploy a
 | `ALLOW_PATHS` | | path prefixes that are never checked, such as `/webhooks/, /robots.txt` |
 | `ALLOW_IPS` | | addresses and ranges that are never checked, such as `203.0.113.7, 2001:db8::/32` |
 | `BLOCK_MESSAGE` | | your own sentence for a refused visitor |
-| `FORWARD` | `true` | whether your functions gets the answer |
+| `FORWARD` | `true` | whether your functions get the answer |
 | `FAIL_CLOSED` | `false` | `true` refuses whoever couldn't be looked up |
 | `TIMEOUT_MS` | `2500` | the longest a lookup may hold up a request |
 | `CACHE_TTL` | `3600` | how many seconds an answer is kept |
