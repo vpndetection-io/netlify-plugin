@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.4 - 2026-12-29
+
+### Fixes
+
+- Check more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/..%ff/admin` or one with an invisible character between its dots. They were let through with no lookup, though some servers read `/admin` in them ([`dcc80fb`](https://github.com/vpndetection-io/netlify-plugin/commit/dcc80fbfce2bc48f23a61a468ccb13a926ac6e16)) ([`0e14969`](https://github.com/vpndetection-io/netlify-plugin/commit/0e1496959fb176fe9a2c01d90f52867ed1e4b940)) ([`dc82c54`](https://github.com/vpndetection-io/netlify-plugin/commit/dc82c5473369f88cf0f5c61e9e941f6afc78b7b7)) ([`5ee0420`](https://github.com/vpndetection-io/netlify-plugin/commit/5ee042045c0b772b7f317f9f5aeca4cb1ec4ccba))
+- Name a `VPNDETECTION_BASE_URL` with an `@` in its path as a wrong setting. The vpndetection library refuses one since 6.5.1, which the last release took, and no visitor was checked ([`dcc80fb`](https://github.com/vpndetection-io/netlify-plugin/commit/dcc80fbfce2bc48f23a61a468ccb13a926ac6e16))
+
 ## 1.0.3 - 2026-12-29
 
 ### Fixes
