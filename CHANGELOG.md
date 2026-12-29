@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.3 - 2026-12-29
+
+### Fixes
+
+- Take vpndetection 6.5.1, which refuses a base URL that has an `@` past its host ([`d3236af`](https://github.com/vpndetection-io/netlify-plugin/commit/d3236afb7f5e2dae8cedaf34b3c95c150c4d1c45))
+
 ## 1.0.2 - 2026-12-28
 
 ### Fixes
