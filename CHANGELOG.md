@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.6 - 2026-12-30
+
+### Fixes
+
+- Look up three more spellings of a path that can step out of `ALLOW_PATHS`, such as `/webhooks/.%80.%E9admin`. They were let through with no lookup, though some servers read the parent folder in them ([`cc27208`](https://github.com/vpndetection-io/netlify-plugin/commit/cc27208939cded1cf1e8edd34d18ff3fda7b7857), [`5d961fa`](https://github.com/vpndetection-io/netlify-plugin/commit/5d961faa5f789d1522ecc5eef53c6d0902817473))
+- Leave names of emoji written as `%ud83d%ude00` alone under `ALLOW_PATHS`. One such as `😀.😀.😀x.pdf` was looked up, and its visitor could be refused ([`cc27208`](https://github.com/vpndetection-io/netlify-plugin/commit/cc27208939cded1cf1e8edd34d18ff3fda7b7857), [`5d961fa`](https://github.com/vpndetection-io/netlify-plugin/commit/5d961faa5f789d1522ecc5eef53c6d0902817473))
+- Take a `VPNDETECTION_BASE_URL` with an empty login, such as `https://@api.example.com`. It was refused as one with an `@` in its path ([`cc27208`](https://github.com/vpndetection-io/netlify-plugin/commit/cc27208939cded1cf1e8edd34d18ff3fda7b7857), [`5d961fa`](https://github.com/vpndetection-io/netlify-plugin/commit/5d961faa5f789d1522ecc5eef53c6d0902817473))
+
 ## 1.0.5 - 2026-12-30
 
 ### Fixes
