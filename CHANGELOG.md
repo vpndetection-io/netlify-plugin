@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.5 - 2026-12-30
+
+### Fixes
+
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/..%E9admin`. They were let through with no lookup, though some servers read `/admin` or its parent folder in them ([`29661c8`](https://github.com/vpndetection-io/netlify-plugin/commit/29661c8e87b88967138f537be869e19c2b7f1958), [`2950d6f`](https://github.com/vpndetection-io/netlify-plugin/commit/2950d6fab122e0ddbb028f409467abb62b556178), [`771e791`](https://github.com/vpndetection-io/netlify-plugin/commit/771e791d4e4f1d20f7d605fabb8a8d452b111910))
+- Leave more ordinary names alone under `ALLOW_PATHS`. One such as `. notes.txt` or `5¥. Sale.pdf` was looked up, and its visitor could be refused ([`29661c8`](https://github.com/vpndetection-io/netlify-plugin/commit/29661c8e87b88967138f537be869e19c2b7f1958), [`2950d6f`](https://github.com/vpndetection-io/netlify-plugin/commit/2950d6fab122e0ddbb028f409467abb62b556178), [`771e791`](https://github.com/vpndetection-io/netlify-plugin/commit/771e791d4e4f1d20f7d605fabb8a8d452b111910))
+
 ## 1.0.4 - 2026-12-29
 
 ### Fixes

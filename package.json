@@ -1,7 +1,7 @@
 {
     "name": "vpndetection-netlify",
     "private": true,
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "A Netlify Edge Function that asks the VPNDetection API what each visitor is behind, and refuses or marks VPNs, Tor and proxies before your site answers.",
     "type": "module",
     "license": "MIT",
