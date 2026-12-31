@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.8 - 2026-12-31
+
+### Fixes
+
+- Check visitors even on a path in `ALLOW_PATHS` when `X-Original-URL` or `X-Rewrite-URL` can send them to another page. The check also covers more ways to write a path that can leave the allowed folder. ([`ba6478c`](https://github.com/vpndetection-io/netlify-plugin/commit/ba6478cef6a3aec2e9b51fc26342bc429e300c27))
+
 ## 1.0.7 - 2026-12-31
 
 ### Fixes
