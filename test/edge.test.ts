@@ -125,6 +125,12 @@ describe('the edge function', () => {
         assert.deepEqual([...request.headers.keys()], []);
         const routed = await visit(handler, VPN, { 'X-Rewrite-URL': '/status' }, '/health');
         assert.equal(routed.response?.status, 403);
+        for (const name of ['X-Script-Name', 'SCRIPT_NAME', 'PATH_INFO']) {
+            assert.equal((await visit(handler, VPN, { [name]: '/status' }, '/health')).response?.status, 403, name);
+        }
+        const marked = new Request('https://example.com/health', { headers: { SCRIPT_NAME: '/status' } });
+        await (await deploy({ ALLOW_PATHS: '/health', ACTION: 'log' }))(marked, { ip: VPN, waitUntil: later } as unknown as Context);
+        assert.equal(marked.headers.get('script_name'), '/status', 'and the server still gets the header');
     });
 
     test('looks no one up on an allowed address or path, or with a setting that is wrong', async () => {
