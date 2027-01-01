@@ -9,7 +9,7 @@ import { RECORD_HEADER, headerValue, isRecordHeader, visitorRecord } from '../..
 import { refusal } from '../../lib/refusal.ts';
 import { judge } from '../../lib/rules.ts';
 
-const USER_AGENT = 'vpndetection-netlify/1.0.8';
+const USER_AGENT = 'vpndetection-netlify/1.0.9';
 
 export const config: Config = {
     path: '/*',

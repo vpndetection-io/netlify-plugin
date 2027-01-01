@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.9 - 2027-01-01
+
+### Fixes
+
+- Check visitors on a path in `ALLOW_PATHS` when the request carries `X-Script-Name`, `SCRIPT_NAME` or `PATH_INFO`, which can send your server to another page. More ways to write a path that leaves an allowed folder are checked too. ([`c970ed0`](https://github.com/vpndetection-io/netlify-plugin/commit/c970ed0061765fd7ec8b06292436e7a0ef69eace))
+
 ## 1.0.8 - 2026-12-31
 
 ### Fixes
