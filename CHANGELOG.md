@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.11 - 2027-01-02
+
+### Fixes
+
+- Check visitors who ask for `/assets/img%c0%ae%c0%ae%00x` when `ALLOW_PATHS` names `/assets`. Some older servers read that as the folder above, and it skipped the check, as it did with full-width dots. ([`3739f2f`](https://github.com/vpndetection-io/netlify-plugin/commit/3739f2fdedd5ee081b87ffa29fd9568a7f80a4eb))
+
 ## 1.0.10 - 2027-01-02
 
 ### Fixes
