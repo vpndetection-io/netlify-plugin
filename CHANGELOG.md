@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.10 - 2027-01-02
+
+### Fixes
+
+- Check visitors who ask for `/assets../admin` when `ALLOW_PATHS` names `/assets`. A server that maps the path to a folder can open the one above it. A folder name further down that ends in two dots counts too, and so do more ways to end a path early, such as `/files/.%00x`. ([`f7d1902`](https://github.com/vpndetection-io/netlify-plugin/commit/f7d1902d238049bd48e71df439c079e0188f34d6)) ([`fe9eadf`](https://github.com/vpndetection-io/netlify-plugin/commit/fe9eadff7e8118fa6588e3095488c313f83c0e01))
+
 ## 1.0.9 - 2027-01-01
 
 ### Fixes
